@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Popup Modal with Blurred Background — CodeWithUzma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-badge">UZ</span>
+                <span>CodeWithUzma · UI Labs</span>
+            </div>
+            <nav>
+                <button class="btn secondary" id="open-info">How it works</button>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero card">
+                <h1>Popup Modal (with Blurred Background)</h1>
+                <p>Clean, accessible, and responsive modal with backdrop blur, focus trap, and ESC / outside click to
+                    close.</p>
+                <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap">
+                    <button class="btn" id="open-modal">
+                        <span aria-hidden="true">✨</span>
+                        Open Modal
+                    </button>
+                    <button class="btn secondary" id="open-small">Open Small Notice</button>
+                </div>
+            </section>
+
+            <section class="features">
+                <article class="feature card">
+                    <h3>Backdrop Blur</h3>
+                    <p>Background is softly blurred and dimmed using <code>backdrop-filter</code> for a premium feel.
+                    </p>
+                </article>
+                <article class="feature card">
+                    <h3>Focus Trap</h3>
+                    <p>Keyboard users stay inside the dialog until it closes. Tab order is preserved.</p>
+                </article>
+                <article class="feature card">
+                    <h3>Accessible</h3>
+                    <p>ARIA roles, labels, and ESC to close are included for a better UX.</p>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            © <span id="year"></span> <a href="#" rel="noopener">CodeWithUzma</a> · Built with ♥
+        </footer>
+    </div>
+
+    <!-- Backdrop + Modal -->
+    <div class="backdrop" id="backdrop" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+            <div class="modal__header">
+                <div class="modal__title" id="modal-title">Need a quick confirmation?</div>
+                <button class="icon-btn" id="close-modal" aria-label="Close dialog" title="Close (Esc)">
+                    <!-- x icon -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal__body" id="modal-desc">
+                This modal demonstrates a blurred background overlay. It also locks scroll and traps focus inside the
+                dialog.
+            </div>
+            <div class="modal__footer">
+                <button class="btn secondary" id="cancel">Cancel</button>
+                <button class="btn" id="confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Small Notice Modal (reuses the same backdrop) -->
+    <template id="tmpl-notice">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notice-title"
+            aria-describedby="notice-desc">
+            <div class="modal__header">
+                <div class="modal__title" id="notice-title">Heads up!</div>
+                <button class="icon-btn" data-close aria-label="Close dialog" title="Close (Esc)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal__body" id="notice-desc">
+                This is a compact notice modal using the same overlay system. You can reuse the component for alerts,
+                forms, or confirmations.
+            </div>
+            <div class="modal__footer">
+                <button class="btn" data-close>Okay</button>
+            </div>
+        </div>
+    </template>
+
+   <script src="script.js"></script>
+</body>
+
+</html>
